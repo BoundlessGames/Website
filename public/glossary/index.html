@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feeding My Ducks Glossary</title>
+  <style>
+    :root {
+      /* Dark modern palette with purple accent pulled from logo */
+      --bg: #121317;
+      /* charcoal background */
+      --paper: #1a1d23;
+      /* card surface */
+      --paper-2: #171a1f;
+      /* header surface */
+      --ink: #e7e9ee;
+      /* primary text */
+      --muted: #a9afbb;
+      /* secondary text */
+      --accent: #8a3ffc;
+      /* purple */
+      --accent-2: #6f2bd5;
+      /* deeper purple */
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --radius: 16px;
+      --pad: 22px;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden
+    }
+
+    /* sleek transparent scrollbar */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, .15) transparent
+    }
+
+    html::-webkit-scrollbar {
+      width: 10px;
+      height: 10px
+    }
+
+    html::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, .2);
+      border: 2px solid transparent;
+      background-clip: padding-box
+    }
+
+    html::-webkit-scrollbar-corner {
+      background: transparent
+    }
+
+    body {
+      position: relative
+    }
+
+    /* subtle background texture overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url('https://storage.googleapis.com/msgsndr/8R35k4Rh2XV0hprOpXEA/media/68dc15688da173783e5cc8d0.png');
+      background-repeat: repeat;
+      background-size: 480px auto;
+      background-position: center;
+      opacity: .28;
+      /* adjust between .10 and .40 for taste */
+      mix-blend-mode: soft-light;
+    }
+
+    body {
+      font-family: "Nunito", "Quicksand", "Segoe UI", "Trebuchet MS", "Verdana", sans-serif;
+      line-height: 1.65
+    }
+
+    .wrap {
+      max-width: 750px;
+      margin: 0 auto 90px;
+      padding: 100px 16px 0;
+      position: relative;
+      z-index: 1;
+      padding-top: max(100px, env(safe-area-inset-top, 0px) + 84px)
+    }
+
+    @media (max-width:768px) {
+      .wrap {
+        padding: 120px 12px 0;
+        margin: 0 auto 60px;
+        padding-top: max(120px, env(safe-area-inset-top, 0px) + 100px)
+      }
+    }
+
+    @media (max-width:500px) {
+      .wrap {
+        padding: 16px 12px 48px;
+        padding-top: max(140px, env(safe-area-inset-top, 0px) + 120px);
+        margin: 0 auto 48px
+      }
+    }
+
+    .header-outer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 20px;
+      padding-top: max(16px, env(safe-area-inset-top, 0px));
+      display: flex;
+      justify-content: center;
+      pointer-events: none
+    }
+
+    .header-outer>* {
+      pointer-events: auto
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      flex-shrink: 0
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      transition: transform .2s ease, opacity .2s ease
+    }
+
+    .brand-link:hover {
+      transform: scale(1.06);
+      opacity: .92
+    }
+
+    .brand-link:active {
+      transform: scale(1.02)
+    }
+
+    .brand img {
+      height: 44px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px
+    }
+
+    .header {
+      background: #1a1d23;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04) inset;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 560px;
+      width: 100%;
+      min-height: 52px
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex: 1;
+      min-width: 0
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      transition: color .2s;
+      white-space: nowrap
+    }
+
+    .header-nav a:hover {
+      color: var(--ink)
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      align-items: center;
+      justify-content: flex-end
+    }
+
+    .header-actions .btn {
+      min-width: 96px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+      text-align: center;
+      white-space: nowrap;
+      border: 0;
+      transition: transform .15s, box-shadow .2s
+    }
+
+    .header-actions .btn-cta {
+      background: #fff;
+      color: #121317;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .25), 0 1px 0 rgba(255, 255, 255, .2) inset
+    }
+
+    .header-actions .btn-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .3), 0 1px 0 rgba(255, 255, 255, .25) inset
+    }
+
+    @media (max-width:768px) {
+      .header-outer {
+        padding: 12px 12px;
+        padding-top: max(12px, env(safe-area-inset-top, 0px))
+      }
+
+      .header {
+        flex-wrap: wrap;
+        padding: 12px 14px;
+        gap: 12px;
+        border-radius: 20px;
+        min-height: auto;
+        max-width: 100%
+      }
+
+      .header-content {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+        flex: unset
+      }
+
+      .header-nav {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        flex: unset;
+        min-width: unset
+      }
+
+      .header-nav a {
+        padding: 8px 12px;
+        font-size: 13px
+      }
+
+      .header-actions {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        flex: unset
+      }
+
+      .header-actions .btn {
+        min-width: 88px;
+        min-height: 44px;
+        font-size: 13px;
+        padding: 10px 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .brand img {
+        height: 36px
+      }
+    }
+
+    @media (max-width:500px) {
+      .header-outer {
+        padding: 10px 10px;
+        padding-top: max(10px, env(safe-area-inset-top, 0px))
+      }
+
+      .header {
+        padding: 10px 12px;
+        gap: 10px;
+        border-radius: 16px
+      }
+
+      .header-nav a {
+        padding: 8px 10px;
+        font-size: 12px
+      }
+
+      .header-actions .btn {
+        min-width: 100%;
+        max-width: 200px;
+        padding: 10px 16px
+      }
+
+      .brand img {
+        height: 32px
+      }
+    }
+
+    .hero {
+      text-align: center;
+      padding: 8px 0 12px;
+      margin-bottom: 0
+    }
+
+    .hero-image-link {
+      display: block;
+      margin: 0 auto;
+      max-width: 380px;
+      transition: transform .25s ease, opacity .25s ease
+    }
+
+    .hero-image-link:hover {
+      transform: scale(1.04);
+      opacity: .92
+    }
+
+    .hero-image-link:active {
+      transform: scale(1.02)
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 20px rgba(0, 0, 0, .35))
+    }
+
+    .hero-title {
+      margin: 8px 0 0;
+      font-weight: 300;
+      letter-spacing: .35em;
+      color: var(--ink);
+      font-size: clamp(14px, 2.2vw, 16px);
+      line-height: 1.4;
+      text-transform: uppercase;
+      font-family: inherit;
+      -webkit-font-smoothing: antialiased
+    }
+
+    @media (max-width:768px) {
+      .hero {
+        padding: 6px 0 10px
+      }
+
+      .hero-image {
+        max-width: 320px;
+        padding: 0 8px
+      }
+    }
+
+    @media (max-width:500px) {
+      .hero {
+        padding: 6px 0 8px;
+        margin-bottom: 0
+      }
+
+      .hero-image {
+        max-width: 260px;
+        padding: 0 4px
+      }
+
+      .hero-title {
+        margin: 6px 0 0;
+        font-size: 12px;
+        letter-spacing: .28em;
+        padding: 0 8px
+      }
+    }
+
+    .accordion {
+      margin-top: 0;
+      display: grid;
+      gap: 18px
+    }
+
+    @media (max-width:768px) {
+      .accordion {
+        gap: 16px
+      }
+    }
+
+    @media (max-width:500px) {
+      .accordion {
+        gap: 12px;
+        margin-top: 0
+      }
+    }
+
+    .panel {
+      background: #1a1d23;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04) inset;
+      overflow: hidden
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 18px var(--pad);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color .2s ease, transform .08s ease;
+      border-radius: 24px 24px 0 0;
+      min-height: 56px;
+      box-sizing: border-box
+    }
+
+    .panel-header:hover {
+      background: rgba(138, 63, 252, .08);
+      transform: translateY(-1px)
+    }
+
+    .panel-header:active {
+      transform: translateY(0)
+    }
+
+    .panel-header:focus-visible {
+      outline: 3px solid rgba(138, 63, 252, .45);
+      outline-offset: 2px
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 850;
+      color: var(--ink);
+      transition: color .2s ease
+    }
+
+    .panel-header:hover .panel-title {
+      color: #fff
+    }
+
+    .chev {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      border-radius: 999px;
+      background: #1a1d23;
+      border: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .06) inset;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      transition: transform .25s ease, background-color .2s ease, box-shadow .2s ease
+    }
+
+    .chev svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.5
+    }
+
+    .panel-header:hover .chev {
+      background: rgba(138, 63, 252, .12);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .4), 0 0 0 1px rgba(138, 63, 252, .2)
+    }
+
+    .panel.open .chev {
+      transform: rotate(180deg);
+      background: rgba(138, 63, 252, .15);
+      color: #fff
+    }
+
+    .panel-content {
+      padding: 0 var(--pad);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+      border-radius: 0 0 24px 24px
+    }
+
+    .panel.open .panel-content {
+      padding: 16px var(--pad) 20px
+    }
+
+    h3,
+    h4 {
+      margin: 18px 0 8px;
+      color: var(--accent)
+    }
+
+    h3 {
+      font-size: 18px
+    }
+
+    h4 {
+      font-size: 16px
+    }
+
+    .bullets {
+      margin: 10px 0 0;
+      padding: 0 0 0 18px
+    }
+
+    .bullets li {
+      margin: 10px 0;
+      line-height: 1.7
+    }
+
+    /* Gameplay readability tweaks */
+    #gameplay-panel .bullets li {
+      line-height: 1.75;
+      font-size: 15.5px
+    }
+
+    #gameplay-panel .bullets li strong {
+      color: var(--ink);
+      font-weight: 600;
+      background: rgba(138, 63, 252, .12);
+      padding: 2px 6px;
+      border-radius: 8px
+    }
+
+    .tiers {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .tiers li {
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #121317, #0f1014);
+      border: 1px solid rgba(255, 255, 255, .10);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: .2px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .35)
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px
+    }
+
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f1014;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .icon svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .food-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      vertical-align: middle;
+      margin-right: 14px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: #0f1014
+    }
+
+    .guide-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      margin-bottom: 12px
+    }
+
+    #guide-panel .guide-img:first-of-type {
+      margin-bottom: 16px
+    }
+
+    /* colored stat modifiers */
+    .mod {
+      font-weight: 600;
+      letter-spacing: .2px
+    }
+
+    .mod.plus {
+      color: #3ddb87
+    }
+
+    /* green */
+    .mod.minus {
+      color: #ff6b6b
+    }
+
+    /* red */
+    .spaced {
+      margin-top: 14px
+    }
+
+    .tight {
+      margin-top: 6px
+    }
+
+    @media (max-width:500px) {
+      .panel-title {
+        font-size: 18px
+      }
+
+      .panel-header {
+        padding: 16px 16px;
+        min-height: 52px
+      }
+
+      .panel.open .panel-content {
+        padding: 14px 16px 18px
+      }
+
+      .bullets li {
+        margin: 8px 0;
+        line-height: 1.65
+      }
+
+      .chev {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px
+      }
+
+      .chev svg {
+        width: 14px;
+        height: 14px
+      }
+    }
+
+    img.food-icon {
+      background-color: #0f1014
+    }
+
+    /* Footer */
+    .footer {
+      padding: 72px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--muted);
+      position: relative;
+      overflow: visible
+    }
+
+    .footer-inner {
+      background: #1a1d23;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 999px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04) inset;
+      padding: 14px 28px 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 720px;
+      width: 100%;
+      min-height: 56px;
+      flex-wrap: wrap
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0
+    }
+
+    .footer-left img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1;
+      min-width: 0
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      transition: color .2s, background .2s;
+      white-space: nowrap
+    }
+
+    .footer-nav a:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .06)
+    }
+
+    .footer-right {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink)
+    }
+
+    .footer .copyright {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1
+    }
+
+    .footer-hero {
+      width: 100vw;
+      max-width: 100%;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: -60px;
+      padding-bottom: 20px;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      line-height: .85;
+      box-sizing: border-box
+    }
+
+    .footer-hero-text {
+      display: block;
+      font-size: clamp(5rem, 22vw, 14rem);
+      font-weight: 900;
+      line-height: .85;
+      letter-spacing: -0.04em;
+      color: rgba(138, 63, 252, .06);
+      text-transform: uppercase;
+      font-family: "Nunito", "Quicksand", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      white-space: nowrap;
+      margin: 0 auto;
+      overflow: hidden;
+      max-width: 100vw
+    }
+
+    @media (max-width:768px) {
+      .footer {
+        padding: 48px 12px 16px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom, 0px) + 16px)
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 20px;
+        border-radius: 20px;
+        min-height: auto
+      }
+
+      .footer-left {
+        order: 1;
+        width: auto;
+        justify-content: center
+      }
+
+      .footer-left img {
+        height: 30px
+      }
+
+      .footer-nav {
+        order: 2;
+        width: auto;
+        justify-content: center;
+        gap: 6px
+      }
+
+      .footer-nav a {
+        padding: 6px 12px;
+        min-height: 36px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .footer-right {
+        order: 3;
+        width: auto;
+        font-size: 13px;
+        font-weight: 600
+      }
+
+      .footer .copyright {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 11px
+      }
+
+      .footer-hero {
+        margin-top: -32px
+      }
+
+      .footer-hero-text {
+        font-size: clamp(4rem, 20vw, 10rem)
+      }
+    }
+
+    @media (max-width:500px) {
+      .footer {
+        padding: 40px 10px 12px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px) + 12px)
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 14px
+      }
+
+      .footer-left img {
+        height: 26px
+      }
+
+      .footer-nav a {
+        padding: 5px 10px;
+        font-size: 12px;
+        min-height: 32px
+      }
+
+      .footer-right {
+        font-size: 12px
+      }
+
+      .footer .copyright {
+        margin-top: 8px;
+        font-size: 11px
+      }
+
+      .footer-hero-text {
+        font-size: clamp(3rem, 18vw, 8rem)
+      }
+    }
+
+    /* Review CTA */
+    .cta {
+      max-width: 750px;
+      margin: 32px auto 0;
+      padding: 0 16px
+    }
+
+    .cta-inner {
+      background: #1a1d23;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .04) inset;
+      padding: 32px 28px;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease
+    }
+
+    .cta-inner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .06) inset
+    }
+
+    .cta h3 {
+      margin: 0 0 16px;
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: 800
+    }
+
+    @media (max-width:768px) {
+      .cta {
+        margin: 24px auto 0;
+        padding: 0 12px
+      }
+
+      .cta-inner {
+        padding: 24px 20px
+      }
+
+      .cta h3 {
+        font-size: 19px;
+        margin: 0 0 12px
+      }
+    }
+
+    @media (max-width:500px) {
+      .cta {
+        margin: 20px auto 0;
+        padding: 0 12px
+      }
+
+      .cta-inner {
+        padding: 18px 16px
+      }
+
+      .cta h3 {
+        font-size: 17px;
+        margin: 0 0 12px
+      }
+
+      .cta .btn {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        padding: 10px 20px;
+        font-size: 14px
+      }
+    }
+
+    @media (max-width:500px) {
+      .food-icon {
+        width: 48px;
+        height: 48px;
+        margin-right: 10px
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: .3px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 10px 24px rgba(138, 63, 252, .35);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+      font-size: 16px;
+      min-width: 180px;
+      text-align: center
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(138, 63, 252, .5);
+      background: linear-gradient(180deg, #9a4ffd, #7d2fe6)
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(138, 63, 252, .4)
+    }
+
+    @media (max-width:500px) {
+      .btn {
+        padding: 12px 20px;
+        font-size: 15px;
+        min-width: 160px;
+        width: 100%;
+        max-width: 280px
+      }
+    }
+
+    /* Floating food on sides - reference Boundless Games site */
+    .floating-food {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .floating-food img {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      opacity: .3;
+      image-rendering: pixelated
+    }
+
+    @media (max-width:768px) {
+      .floating-food img {
+        width: 32px;
+        height: 32px;
+        opacity: .25
+      }
+    }
+
+    @media (max-width:500px) {
+      .floating-food img {
+        width: 24px;
+        height: 24px;
+        opacity: .2
+      }
+    }
+
+    @keyframes move-tl-br {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: .35
+      }
+
+      100% {
+        transform: translate(100vw, 100vh) rotate(180deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes move-tr-bl {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: .35
+      }
+
+      100% {
+        transform: translate(-100vw, 100vh) rotate(-180deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes move-bl-tr {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: .35
+      }
+
+      100% {
+        transform: translate(100vw, -100vh) rotate(180deg);
+        opacity: 0
+      }
+    }
+
+    @keyframes move-br-tl {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: .35
+      }
+
+      100% {
+        transform: translate(-100vw, -100vh) rotate(-180deg);
+        opacity: 0
+      }
+    }
+
+    .food-move-tl-br {
+      animation: move-tl-br 28s linear infinite
+    }
+
+    .food-move-tr-bl {
+      animation: move-tr-bl 28s linear infinite
+    }
+
+    .food-move-bl-tr {
+      animation: move-bl-tr 28s linear infinite
+    }
+
+    .food-move-br-tl {
+      animation: move-br-tl 28s linear infinite
+    }
+  </style>
+</head>
+
+<body>
+  <div class="floating-food" aria-hidden="true">
+    <!-- Dispersed across full page - mixed positions and directions -->
+    <img src="./Food1.png" alt="" class="food-move-tl-br"
+      style="top:4%;left:8%;animation-duration:31s;animation-delay:0s" />
+    <img src="./Food2.png" alt="" class="food-move-tr-bl"
+      style="top:14%;left:72%;animation-duration:27s;animation-delay:3s" />
+    <img src="./Food3.png" alt="" class="food-move-bl-tr"
+      style="top:88%;left:15%;animation-duration:30s;animation-delay:12s" />
+    <img src="./Food4.png" alt="" class="food-move-br-tl"
+      style="top:76%;left:68%;animation-duration:24s;animation-delay:4s" />
+    <img src="./Food5.png" alt="" class="food-move-tl-br"
+      style="top:28%;left:22%;animation-duration:26s;animation-delay:7s" />
+    <img src="./Food6.png" alt="" class="food-move-tr-bl"
+      style="top:52%;left:85%;animation-duration:34s;animation-delay:2s" />
+    <img src="./Food7.png" alt="" class="food-move-bl-tr"
+      style="top:62%;left:12%;animation-duration:28s;animation-delay:9s" />
+    <img src="./Food8.png" alt="" class="food-move-br-tl"
+      style="top:18%;left:55%;animation-duration:24s;animation-delay:11s" />
+    <img src="./Food9.png" alt="" class="food-move-tl-br"
+      style="top:42%;left:38%;animation-duration:21s;animation-delay:6s" />
+    <img src="./Food10.png" alt="" class="food-move-tr-bl"
+      style="top:8%;left:92%;animation-duration:35s;animation-delay:2s" />
+    <img src="./Food11.png" alt="" class="food-move-bl-tr"
+      style="top:94%;left:48%;animation-duration:25s;animation-delay:10s" />
+    <img src="./Food12.png" alt="" class="food-move-br-tl"
+      style="top:34%;left:78%;animation-duration:32s;animation-delay:0s" />
+    <img src="./Food13.png" alt="" class="food-move-tl-br"
+      style="top:66%;left:42%;animation-duration:22s;animation-delay:6s" />
+    <img src="./Food14.png" alt="" class="food-move-tr-bl"
+      style="top:48%;left:5%;animation-duration:35s;animation-delay:5s" />
+    <img src="./Food15.png" alt="" class="food-move-bl-tr"
+      style="top:22%;left:35%;animation-duration:38s;animation-delay:4s" />
+    <img src="./Food16.png" alt="" class="food-move-br-tl"
+      style="top:82%;left:58%;animation-duration:27s;animation-delay:11s" />
+    <img src="./Food17.png" alt="" class="food-move-tl-br"
+      style="top:56%;left:62%;animation-duration:33s;animation-delay:1s" />
+    <img src="./Food18.png" alt="" class="food-move-tr-bl"
+      style="top:38%;left:18%;animation-duration:23s;animation-delay:8s" />
+    <img src="./Food19.png" alt="" class="food-move-bl-tr"
+      style="top:72%;left:88%;animation-duration:29s;animation-delay:3s" />
+    <img src="./Food20.png" alt="" class="food-move-br-tl"
+      style="top:12%;left:42%;animation-duration:36s;animation-delay:7s" />
+    <img src="./Food1.png" alt="" class="food-move-tr-bl"
+      style="top:44%;left:95%;animation-duration:26s;animation-delay:10s" />
+    <img src="./Food2.png" alt="" class="food-move-bl-tr"
+      style="top:86%;left:28%;animation-duration:31s;animation-delay:5s" />
+    <img src="./Food3.png" alt="" class="food-move-br-tl"
+      style="top:6%;left:65%;animation-duration:28s;animation-delay:9s" />
+    <img src="./Food4.png" alt="" class="food-move-tl-br"
+      style="top:58%;left:8%;animation-duration:25s;animation-delay:1s" />
+    <img src="./Food5.png" alt="" class="food-move-tr-bl"
+      style="top:24%;left:82%;animation-duration:37s;animation-delay:4s" />
+    <img src="./Food6.png" alt="" class="food-move-bl-tr"
+      style="top:78%;left:52%;animation-duration:22s;animation-delay:8s" />
+    <img src="./Food7.png" alt="" class="food-move-br-tl"
+      style="top:32%;left:48%;animation-duration:34s;animation-delay:2s" />
+    <img src="./Food8.png" alt="" class="food-move-tl-br"
+      style="top:92%;left:75%;animation-duration:29s;animation-delay:6s" />
+    <img src="./Food9.png" alt="" class="food-move-tr-bl"
+      style="top:16%;left:12%;animation-duration:33s;animation-delay:11s" />
+    <img src="./Food10.png" alt="" class="food-move-bl-tr"
+      style="top:68%;left:32%;animation-duration:21s;animation-delay:0s" />
+    <img src="./Food11.png" alt="" class="food-move-br-tl"
+      style="top:46%;left:72%;animation-duration:30s;animation-delay:7s" />
+    <img src="./Food12.png" alt="" class="food-move-tl-br"
+      style="top:54%;left:25%;animation-duration:27s;animation-delay:3s" />
+    <img src="./Food13.png" alt="" class="food-move-tr-bl"
+      style="top:36%;left:58%;animation-duration:36s;animation-delay:12s" />
+    <img src="./Food14.png" alt="" class="food-move-bl-tr"
+      style="top:84%;left:38%;animation-duration:24s;animation-delay:4s" />
+    <img src="./Food15.png" alt="" class="food-move-br-tl"
+      style="top:2%;left:28%;animation-duration:32s;animation-delay:8s" />
+    <img src="./Food16.png" alt="" class="food-move-tl-br"
+      style="top:74%;left:5%;animation-duration:28s;animation-delay:5s" />
+    <img src="./Food17.png" alt="" class="food-move-tr-bl"
+      style="top:64%;left:78%;animation-duration:23s;animation-delay:10s" />
+    <img src="./Food18.png" alt="" class="food-move-bl-tr"
+      style="top:26%;left:92%;animation-duration:35s;animation-delay:1s" />
+  </div>
+  <div class="wrap" role="main">
+    <div class="header-outer">
+      <header class="header">
+        <div class="header-content">
+          <div class="brand" aria-label="Boundless Games">
+            <a href="https://boundlessgames.net/" target="_blank" rel="noopener" class="brand-link"><img
+                src="./BoundlessGamesLogo.png" alt="Boundless Games Logo" onerror="this.style.display='none'" /></a>
+          </div>
+        </div>
+        <nav class="header-nav" aria-label="Header links">
+          <a href="https://boundlessgames.net/merch" target="_blank" rel="noopener">Store</a>
+          <a href="https://boundlessgames.net/mailing-list" target="_blank" rel="noopener">Mailing List</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-cta" href="https://store.steampowered.com/app/4032200/Feeding_My_Ducks/" target="_blank"
+            rel="noopener">Play Now</a>
+        </div>
+      </header>
+    </div>
+
+    <section class="hero" aria-label="Page title">
+      <a href="https://boundlessgames.net/" target="_blank" rel="noopener" class="hero-image-link"><img
+          class="hero-image"
+          src="https://storage.googleapis.com/msgsndr/8R35k4Rh2XV0hprOpXEA/media/68f309d8be5ba2ec9aa00006.png"
+          alt="Feeding My Ducks" onerror="this.style.display='none'" /></a>
+      <h1 class="hero-title">Glossary</h1>
+    </section>
+
+    <section class="accordion" id="glossary">
+
+      <!-- How To Feed My Ducks - Guide -->
+      <article class="panel open" id="guide-panel">
+        <button class="panel-header" aria-expanded="true">
+          <span class="panel-title">How To Feed My Ducks - Guide</span><span class="chev" aria-hidden="true"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <img class="guide-img"
+            src="https://storage.googleapis.com/msgsndr/8R35k4Rh2XV0hprOpXEA/media/69824bf1cf8ac067d16af9f5.png" alt=""
+            onerror="this.style.display='none'" />
+          <img class="guide-img"
+            src="https://storage.googleapis.com/msgsndr/8R35k4Rh2XV0hprOpXEA/media/69824bf1b7e4985f9d08584d.png" alt=""
+            onerror="this.style.display='none'" />
+          <h3>Main Game Elements</h3>
+          <ul class="bullets">
+            <li><strong>DUCK</strong> - This is your Main Companion you will be working with throughout your journey
+              here at the Ranch. Make sure to feed and care for your duck to grow stronger and compete in Duck-Ranch
+              Competitions.</li>
+            <li><strong>MINIGAME COMPETITIONS</strong> - Duck Ranch Competitions are the main objective here on your
+              ranch. Compete, win prizes, and claim gold medals to advance the story throughout your campaign to become
+              the #1 rancher in all the land!</li>
+            <li><strong>INVENTORY</strong> - Where Food items will be stored to Feed your hungry ducklings.</li>
+          </ul>
+
+          <h3 class="spaced">Gathering &amp; Farming</h3>
+          <ul class="bullets">
+            <li><strong>FISHING</strong> - Gather Fish through fishing up splashing water every so often during the day
+              on your ranch.</li>
+            <li><strong>SEEDS</strong> - Plant Crops to grow vegetables for your ducks.</li>
+            <li><strong>PLANTED SEEDS</strong> - Click these Crops when a Water symbol is visible to water your crops.
+            </li>
+            <li><strong>GROWN CROPS</strong> - Click on these fully grown crops to Harvest them for your inventory.</li>
+          </ul>
+
+          <h3 class="spaced">Menus</h3>
+          <ul class="bullets">
+            <li><strong>SETTINGS MENU</strong> - Open the settings menu to change audio and screen dimensions.</li>
+            <li><strong>STATS MENU</strong> - Open up the stats menu to see your duck's stats, level, xp, and mood.</li>
+            <li><strong>HELP MENU</strong> - Open the Feeding My Ducks Glossary to understand the game in-depth.</li>
+          </ul>
+
+          <h3 class="spaced">Duck Stats &amp; Information</h3>
+          <ul class="bullets">
+            <li><strong>LEVEL</strong> - Current Level of your duck.</li>
+            <li><strong>XP</strong> - Current Experience Points of your duck earned from feeding your duck varied food
+              types.</li>
+            <li><strong>STATS</strong> - Vitality, Power, Speed, Intelligence, and Charm are earned through different
+              types of food and evolutions your ducks go through.</li>
+            <li><strong>ELEMENT</strong> - This is the Element of your duck's current form.</li>
+            <li><strong>MOOD</strong> - Happiness of your duck, feeding, letting your ducks rest, and cleaning up poop
+              will help keep this value high.</li>
+            <li><strong>HUNGER</strong> - Hunger of your duck, feeding your ducks will keep this value high.</li>
+            <li><strong>FATIGUE</strong> - Tiredness of your duck, letting your ducks rest and not be overly competing
+              in competitions will keep this value high.</li>
+          </ul>
+
+          <h3 class="spaced">Settings</h3>
+          <ul class="bullets">
+            <li><strong>MUSIC</strong> - Audio for your Music.</li>
+            <li><strong>SFX</strong> - Audio for your Sound Effects.</li>
+            <li><strong>DAY MODE</strong> - Speed up time to cycle to the next day(helps for a needed break to play if
+              studying)</li>
+          </ul>
+
+
+          <ul class="bullets">
+            <li><strong>NIGHT CYCLE</strong> - Start a Night Cycle to recover fatigue (at whatever time interval you'd
+              like your work block to be if using Feeding My Ducks as a Pomodoro Technique to get work done efficiently
+              and focused).</li>
+            <li><strong>STUDY TIMER</strong> - This time indicates how long until your next day cycle(day cycles are
+              your breaks if using Feeding My Ducks as a Pomodoro Technique to get work done efficiently and focused).
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Gameplay Mechanics -->
+      <article class="panel" id="gameplay-panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Gameplay Mechanics</span><span class="chev" aria-hidden="true"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <ul class="bullets">
+            <li><strong>Duck Feeding</strong> - Feeding your ducks is an integral menchanic to keep your ducks happy and
+              grow.</li>
+            <li><strong>Farming</strong> - Farming the land is a great way to unlock new types of food and keep your
+              ducks happy. Click on crops whenever they get dehydrated and wait till they become fully grown and ready
+              to be harvested. Crops are used for gaining the <strong>EARTH</strong> attribute to your Ducks.</li>
+            <li><strong>Fishing</strong> - Fish the pond for unlocking different kinds of fish for your ducks to feast
+              on. Fish will randomly find their way into the pond, click on their tails to reel them to shore. Fish are
+              used for gaining the <strong>WATER</strong> attribute to your Ducks.</li>
+            <li><strong>Critter Catching</strong> - Grabbing critters from the ground will ensure a new way to unlock
+              more food items for your ducks. Click on critters scurrying across your ranch before they run too far.
+              Critters are used for gaining the <strong>FIRE</strong> attribute to your Ducks.</li>
+            <li><strong>Duck Evolution</strong> - Evolving your ducks is a key component for gaining strength and
+              competing in higher levels of competition.</li>
+            <li><strong>Duck Breeding</strong> - Duck breeding can be accessed through feeding a duck a Star Fruit for a
+              chance to become fertile. If a duck creates an egg it will hatch into a baby duck to increase the sie of
+              the heard. Duck Capacity is based on the level of the Ranch.</li>
+            <li><strong>Ranch Contests</strong> - Ranch Contests are fun mini-games used to prove the strength of your
+              flock. Win prizes and set highscores upon competing against other rivaling ranches and their ducks.</li>
+          </ul>
+          <ul class="tiers tight" aria-label="Contest tiers">
+            <li>Beginner Cup — 0 Star</li>
+            <li>Novice — 1 Star</li>
+            <li>Intermediate — 2 Star</li>
+            <li>Advanced — 3 Star</li>
+            <li>Master Cup — Prized Ducks</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Food with images (symbols/food#.png) -->
+      <article class="panel" id="food-panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Food</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <p>Food is used to give to ducks to feed them, increases stats, changes elemental status, changes mood,
+            fatigue, etc.</p>
+          <p class="note"><strong>Each Tier is added with Ranch Upgrades</strong></p>
+
+          <h3>Tier 1 Food (Common)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Food1.png" alt="Flax Seed" /> <strong>Flax Seed</strong> +VIT</li>
+            <li><img class="food-icon" src="./Food2.png" alt="Wheat" /> <strong>Wheat (Farm)</strong> +CHM</li>
+            <li><img class="food-icon" src="./Food3.png" alt="Cabbage" /> <strong>Cabbage (Farm)</strong> +INT</li>
+            <li><img class="food-icon" src="./Food4.png" alt="Worm" /> <strong>Worm (Ground)</strong> +POW</li>
+            <li><img class="food-icon" src="./Food5.png" alt="Minnow" /> <strong>Minnow (Pond)</strong> +SPD</li>
+          </ul>
+
+          <h3 class="spaced">Tier 2 Food (Uncommon)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Food6.png" alt="Chia Seed (black/gray seeds)" /> <strong>Chia
+                Seed</strong> ++VIT +POW +SPD -INT -CHM</li>
+            <li><img class="food-icon" src="./Food7.png" alt="Berry (cherries)" /> <strong>Berry (Farm)</strong> ++POW
+              ++CHM +WATER -INT -SPD</li>
+            <li><img class="food-icon" src="./Food8.png" alt="Corn" /> <strong>Corn (Farm)</strong> +++CHM -VIT</li>
+            <li><img class="food-icon" src="./Food9.png" alt="Snail" /> <strong>Snail (Critter)</strong> +WATER +++INT
+              -SPD</li>
+            <li><img class="food-icon" src="./Food10.png" alt="Guppy" /> <strong>Guppy (Pond)</strong> +++VIT -POW</li>
+          </ul>
+
+          <h3 class="spaced">Tier 3 Food (Rare)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Food11.png" alt="Sesame/Pumpkin Seeds (green)" /> <strong>Sesame
+                Seed</strong> +All Stats</li>
+            <li><img class="food-icon" src="./Food12.png" alt="Carrot" /> <strong>Carrot (Farm)</strong> +++INT ++VIT
+            </li>
+            <li><img class="food-icon" src="./Food13.png" alt="Pepper/Chili" /> <strong>Pepper (Farm)</strong> +FIRE
+              +++VIT ++SPD</li>
+            <li><img class="food-icon" src="./Food14.png" alt="Dragonfly" /> <strong>Dragonfly (Critter)</strong> +++SPD
+              ++CHM</li>
+            <li><img class="food-icon" src="./Food15.png" alt="Carp (bigger fish)" /> <strong>Carp (Pond)</strong>
+              +++CHM ++POW</li>
+          </ul>
+
+          <h3 class="spaced">Tier 4 Food (Special)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Food16.png" alt="Phoenix Feather (placeholder)" /> <strong>Phoenix
+                Feather</strong> - Used For Evolution</li>
+            <li><img class="food-icon" src="./Food17.png" alt="Star Fruit (star icon)" /> <strong>Star Fruit</strong> -
+              50% Chance To Breed For A Baby Duck</li>
+            <li><img class="food-icon" src="./Food18.png" alt="Hearty Shroom" /> <strong>Hearty Shroom</strong> - Lowers
+              Hunger &amp; Fatigue &amp; Mood</li>
+            <li><img class="food-icon" src="./Food19.png" alt="Stale Bread" /> <strong>Stale Bread</strong> - Used To
+              Reduce Elemental Build Up</li>
+            <li><img class="food-icon" src="./Food20.png" alt="Leaping Koi (fish)" /> <strong>Leaping Koi</strong> -
+              Turns a Duck Into a Prized Duck</li>
+          </ul>
+          <p class="note"><strong>(Used for Master Tier Contests)</strong></p>
+        </div>
+      </article>
+
+      <!-- Attribute Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Attribute Stats</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <p>Attribute Stats are used in contests when competing against other ducks, the higher your duck’s stats, the
+            better equipped they will be to compete in contests in varied ways.|</p>
+          <ul class="bullets">
+            <li><strong>VIT</strong> - Vitality</li>
+            <li><strong>POW</strong> - Power</li>
+            <li><strong>SPD</strong> - Speed</li>
+            <li><strong>INT</strong> - Intelligence</li>
+            <li><strong>CHM</strong> - Charm</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Elemental Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Elemental Stats</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <p>Elemental stats come from evolving your ducks through their growth, these are gained through the food your
+            ducks eat.</p>
+          <ul class="bullets">
+            <li><strong>Neutral Element</strong> - No Benefits</li>
+            <li><strong>Earth Element</strong> - Mood decreases slower</li>
+            <li><strong>Fire Element</strong> - Fatigue rises quicker, hunger drops quicker</li>
+            <li><strong>Water Element</strong> - Fatigue rises slower, hunger drops slower</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Leveling & Evolution -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Leveling &amp; Evolution</span><span class="chev" aria-hidden="true"><svg
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <p>Leveling Up occurs from eating food (different food types will vary xp gain)</p>
+          <ul class="bullets">
+            <li>Duck Max Level: 9</li>
+            <li>Duck Evolution can occur when a Duck reaches max level. Evolution</li>
+            <li>After evolving a Duck will revert back to level 1 followed by a Star based on their current Evolution
+              line.</li>
+            <li>Evolution Line: Base, 1 Star, 2 Star, 3 Star, Golden Stars for Prized Ducks</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Mini-Games -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Mini-Games</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <h3>1. Tree Cutting</h3>
+          <h4><em>Log 'n' Chop</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: Ducks compete in a wood-chopping challenge, rushing to cut through logs as
+              quickly as possible.</li>
+            <li><strong>Gameplay</strong>: Players mash button presses of which ever pops on screen to help their duck
+              swing an axe with precision and rhythm. Faster and stronger ducks cut through logs more efficiently.</li>
+            <li><strong>Vitality</strong> - Duration before a Break</li>
+            <li><strong>Power</strong> - How Hard a Duck hits Tree</li>
+            <li><strong>Speed</strong> - Pecking Speed</li>
+            <li><strong>Intelligence</strong> - Critical Chance</li>
+            <li><strong>Charm</strong> - Special Log Chance</li>
+          </ul>
+
+          <h3 class="spaced">2. Hurdle Racing</h3>
+          <h4><em>Feather Dash</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: A fast-paced obstacle course where ducks race across a track filled with
+              hurdles.</li>
+            <li><strong>Gameplay</strong>: Ducks must time their jumps to avoid tripping. Mix of Stats to create
+              opportunity for all ducks through swimming, flying, and running.</li>
+            <li><strong>Vitality</strong> - How much Stamina each Duck has for the race (must be used to jump hurdles
+              while running)</li>
+            <li><strong>Power</strong> - Attack the Moutain Egg at end of every race, crack to win the race</li>
+            <li><strong>Speed</strong> - How Fast a Duck Runs</li>
+            <li><strong>Intelligence</strong> - How Fast a Duck Flies</li>
+            <li><strong>Charm</strong> - How Fast a Duck Swims</li>
+          </ul>
+
+          <h3 class="spaced">3. Sparring</h3>
+          <h4><em>Quack Fu</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: Ducks face off in playful sparring matches — not violent, just bouncy,
+              slapstick combat.</li>
+            <li><strong>Gameplay</strong>: Ducks push, bump, and body slam each other until one waddles out of bounds.
+              Tap while duck is knocked down.</li>
+            <li><strong>Vitality</strong> - Total Health</li>
+            <li><strong>Power</strong> - Total Damage</li>
+            <li><strong>Speed</strong> - Pecking Speed</li>
+            <li><strong>Intelligence</strong> - Critical Chance</li>
+            <li><strong>Charm</strong> - Evasion Chance</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Survival Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Survival Stats</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9" />
+            </svg></span>
+        </button>
+        <div class="panel-content">
+          <p>Survival stats will keep a duck from fleeing the ranch.</p>
+          <ul class="bullets">
+            <li>Mood is the most important stat, when a duck’s mood is fully depleted they will flee the ranch
+              (indefinitely).</li>
+            <li><strong>Hunger</strong> - Drops mainly through time and is gained back through eating food, cannot feed
+              duck over 80% full. When Hunger is low Mood Decreases.</li>
+          </ul>
+          <div class="icons" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2">
+                <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9Z" />
+                <path d="M8 10h.01M16 10h.01M8 16c1.5-1 3-1 4 0s2.5 1 4 0" />
+              </svg> Mood
+            </span>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3ea76a" stroke-width="2">
+                <path d="M4 21h16M6 21V8h12v13M9 8V5a3 3 0 0 1 6 0v3" />
+              </svg> Hunger
+            </span>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8a6fd1" stroke-width="2">
+                <path d="M6 20h12M8 16l4-9 4 9M4 12h16" />
+              </svg> Fatigue
+            </span>
+          </div>
+          <ul class="bullets tight">
+            <li><strong>Fatigue</strong> - Drops after competing in mini-games is gained back slowly over time. When
+              Fatigue is low Mood Decreases.</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var panels = document.querySelectorAll('.panel');
+      panels.forEach(function (panel) {
+        var header = panel.querySelector('.panel-header');
+        var content = panel.querySelector('.panel-content');
+        if (panel.classList.contains('open')) { content.style.maxHeight = content.scrollHeight + 'px' }
+        header.addEventListener('click', function () {
+          var isOpen = panel.classList.contains('open');
+          document.querySelectorAll('.panel.open').forEach(function (p) {
+            if (p !== panel) { p.classList.remove('open'); p.querySelector('.panel-header').setAttribute('aria-expanded', 'false'); var c = p.querySelector('.panel-content'); c.style.maxHeight = null; }
+          });
+          panel.classList.toggle('open');
+          header.setAttribute('aria-expanded', String(!isOpen));
+          if (!isOpen) { content.style.maxHeight = content.scrollHeight + 'px' } else { content.style.maxHeight = null }
+        });
+      });
+      var t; function recalc() { document.querySelectorAll('.panel.open .panel-content').forEach(function (c) { c.style.maxHeight = c.scrollHeight + 'px' }) }
+      window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(recalc, 120) });
+
+      // Color-code stat modifiers within Food panel
+      var food = document.getElementById('food-panel');
+      if (food) {
+        var items = food.querySelectorAll('ul.bullets li');
+        var modRegex = /(\+{1,3}[A-Z]+|\-{1,3}[A-Z]+|\+WATER|\+FIRE)/g; // match +, ++, +++ or -- tokens
+        items.forEach(function (li) {
+          li.innerHTML = li.innerHTML.replace(modRegex, function (m) {
+            var isMinus = m.startsWith('-');
+            return '<span class="mod ' + (isMinus ? 'minus' : 'plus') + '">' + m + '</span>';
+          });
+        });
+      }
+    })();
+  </script>
+  <!-- Review CTA -->
+  <section class="cta" aria-label="Leave a review">
+    <div class="cta-inner">
+      <h3>Enjoying Feeding My Ducks?</h3>
+      <a class="btn" href="https://boundlessgames.net/Games" target="_blank" rel="noopener">Leave a Review</a>
+    </div>
+  </section>
+
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="./BoundlessGamesLogo.png" alt="Boundless Games" />
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://boundlessgames.net/Games" target="_blank" rel="noopener">Games</a>
+        <a href="https://boundlessgames.net/about" target="_blank" rel="noopener">About</a>
+        <a href="https://boundlessgames.net/merch" target="_blank" rel="noopener">Store</a>
+        <a href="/glossary/index.html">Glossary</a>
+        <a href="https://boundlessgames.net/home" target="_blank" rel="noopener">Home</a>
+      </nav>
+      <div class="footer-right">Boundless Games</div>
+    </div>
+    <div class="copyright">© 2025 Boundless Games. All rights reserved.</div>
+    <div class="footer-hero" aria-hidden="true">
+      <span class="footer-hero-text">Boundless</span>
+    </div>
+  </footer>
+
+</body>
+
+</html>

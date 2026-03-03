@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Feeding My Ducks Glossary</title>
+<style>
+  :root{
+    /* Dark modern palette with purple accent pulled from logo */
+    --bg:#121317;            /* charcoal background */
+    --paper:#1a1d23;         /* card surface */
+    --paper-2:#171a1f;       /* header surface */
+    --ink:#e7e9ee;           /* primary text */
+    --muted:#a9afbb;         /* secondary text */
+    --accent:#8a3ffc;        /* purple */
+    --accent-2:#6f2bd5;      /* deeper purple */
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --radius:16px; --pad:22px;
+  }
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{position:relative}
+  /* subtle background texture overlay */
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:url('https://storage.googleapis.com/msgsndr/8R35k4Rh2XV0hprOpXEA/media/68dc15688da173783e5cc8d0.png');
+    background-repeat:repeat; background-size:480px auto; background-position:center;
+    opacity:.28; /* adjust between .10 and .40 for taste */
+    mix-blend-mode:soft-light;
+  }
+  body{font-family:"Nunito","Quicksand","Segoe UI","Trebuchet MS","Verdana",sans-serif;line-height:1.65}
+  .wrap{max-width:750px;margin:40px auto 90px;padding:0 16px;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+  .brand img{height:200px;max-width:100%;object-fit:contain;border-radius:18px}
+  .header{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:22px;box-shadow:var(--shadow);padding:20px var(--pad);text-align:center}
+  .title{margin:10px 0 0;font-weight:900;letter-spacing:.5px;color:#ffffff;font-size:clamp(26px,4.6vw,36px)}
+  .subtitle{display:none}
+  .accordion{margin-top:24px;display:grid;gap:18px}
+  .panel{background:var(--paper);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:18px var(--pad);background:var(--paper-2);border:0;cursor:pointer;text-align:left}
+  .panel-header:focus-visible{outline:3px solid rgba(138,63,252,.45);outline-offset:2px}
+  .panel-title{font-size:20px;font-weight:850;color:var(--ink)}
+  .chev{width:22px;height:22px;flex:0 0 22px;border-radius:8px;background:rgba(138,63,252,.15);display:grid;place-items:center;color:var(--accent);transition:transform .25s ease}
+  .panel.open .chev{transform:rotate(180deg)}
+  .panel-content{padding:0 var(--pad);max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .panel.open .panel-content{padding:16px var(--pad) 20px}
+  h3,h4{margin:18px 0 8px;color:var(--accent)} h3{font-size:18px} h4{font-size:16px}
+  .bullets{margin:10px 0 0;padding:0 0 0 18px} .bullets li{margin:8px 0}
+  /* Gameplay readability tweaks */
+  #gameplay-panel .bullets li{line-height:1.75;font-size:15.5px}
+  #gameplay-panel .bullets li strong{color:var(--ink);font-weight:600;background:rgba(138,63,252,.12);padding:2px 6px;border-radius:8px}
+  .tiers{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .tiers li{margin:0;padding:6px 12px;border-radius:12px;background:linear-gradient(180deg,#121317,#0f1014);border:1px solid rgba(255,255,255,.10);color:var(--ink);font-weight:600;font-size:12.5px;letter-spacing:.2px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .note{color:var(--muted);font-size:14px}
+  .icons{display:flex;gap:10px;margin-top:8px}
+  .icon{display:inline-flex;align-items:center;gap:6px;background:#0f1014;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:6px 8px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-size:13px;color:var(--muted)}
+  .icon svg{width:16px;height:16px}
+  .food-icon{width:64px;height:64px;border-radius:12px;object-fit:cover;vertical-align:middle;margin-right:14px;border:1px solid rgba(255,255,255,.08);background:#0f1014}
+  /* colored stat modifiers */
+  .mod{font-weight:600;letter-spacing:.2px}
+  .mod.plus{color:#3ddb87}   /* green */
+  .mod.minus{color:#ff6b6b}  /* red */
+  .spaced{margin-top:14px} .tight{margin-top:6px}
+  @media (max-width:500px){.panel-title{font-size:18px}.panel-header{padding:16px 16px}.panel.open .panel-content{padding:12px 16px 16px}.brand img{height:160px}}
+  img.food-icon{background-color:#0f1014}
+
+  /* Footer */
+  .footer{max-width:750px;margin:40px auto 40px;padding:18px 16px;color:var(--muted)}
+  .footer-inner{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .footer-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .footer-brand{display:flex;align-items:center;gap:10px}
+  .footer-brand img{height:36px;width:auto;object-fit:contain;border-radius:8px}
+  .footer-nav{display:flex;gap:14px;flex-wrap:wrap}
+  .footer-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+  .footer-nav a:hover{color:var(--accent)}
+  .copyright{margin-top:10px;font-size:12px;color:var(--muted)}
+  /* Review CTA */
+  .cta{max-width:750px;margin:26px auto 0;padding:0 16px}
+  .cta-inner{background:linear-gradient(180deg,rgba(138,63,252,.12),rgba(138,63,252,.08));border:1px solid rgba(138,63,252,.25);border-radius:16px;box-shadow:var(--shadow);padding:18px;text-align:center}
+  .cta h3{margin:0 0 8px;color:#fff}
+  .btn{display:inline-block;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#fff;text-decoration:none;font-weight:800;letter-spacing:.3px;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(138,63,252,.35);transition:transform .08s ease, box-shadow .2s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(138,63,252,.45)}
+  .btn:active{transform:translateY(0)}
+</style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <div class="header">
+      <div class="brand" aria-label="Boundless Games">
+        <img src="./BoundlessGamesLogo.png" alt="Boundless Games Logo" onerror="this.style.display='none'"/>
+      </div>
+      <h1 class="title">Feeding My Ducks Glossary</h1>
+    </div>
+
+    <section class="accordion" id="glossary">
+
+      <!-- Gameplay Mechanics -->
+      <article class="panel open" id="gameplay-panel">
+        <button class="panel-header" aria-expanded="true">
+          <span class="panel-title">Gameplay Mechanics</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <ul class="bullets">
+            <li><strong>Duck Feeding</strong> - Feeding your ducks is an integral menchanic to keep your ducks happy and grow.</li>
+            <li><strong>Farming</strong> - Farming the land is a great way to unlock new types of food and keep your ducks happy. Click on crops whenever they get dehydrated and wait till they become fully grown and ready to be harvested. Crops are used for gaining the <strong>EARTH</strong> attribute to your Ducks.</li>
+            <li><strong>Fishing</strong> - Fish the pond for unlocking different kinds of fish for your ducks to feast on. Fish will randomly find their way into the pond, click on their tails to reel them to shore. Fish are used for gaining the <strong>WATER</strong> attribute to your Ducks.</li>
+            <li><strong>Critter Catching</strong> - Grabbing critters from the ground will ensure a new way to unlock more food items for your ducks. Click on critters scurrying across your ranch before they run too far. Critters are used for gaining the <strong>FIRE</strong> attribute to your Ducks.</li>
+            <li><strong>Duck Evolution</strong> - Evolving your ducks is a key component for gaining strength and competing in higher levels of competition.</li>
+            <li><strong>Duck Breeding</strong> - Duck breeding can be accessed through feeding a duck a Star Fruit for a chance to become fertile. If a duck creates an egg it will hatch into a baby duck to increase the sie of the heard. Duck Capacity is based on the level of the Ranch.</li>
+            <li><strong>Ranch Contests</strong> - Ranch Contests are fun mini-games used to prove the strength of your flock. Win prizes and set highscores upon competing against other rivaling ranches and their ducks.</li>
+          </ul>
+          <ul class="tiers tight" aria-label="Contest tiers">
+            <li>Beginner Cup — 0 Star</li>
+            <li>Novice — 1 Star</li>
+            <li>Intermediate — 2 Star</li>
+            <li>Advanced — 3 Star</li>
+            <li>Master Cup — Prized Ducks</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Food with images (symbols/food#.png) -->
+      <article class="panel" id="food-panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Food</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <p>Food is used to give to ducks to feed them, increases stats, changes elemental status, changes mood, fatigue, etc.</p>
+          <p class="note"><strong>Each Tier is added with Ranch Upgrades</strong></p>
+
+          <h3>Tier 1 Food (Common)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food1.png" alt="Flax Seed"/> <strong>Flax Seed</strong>  ++CHM +VIT --INT</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food2.png" alt="Wheat"/> <strong>Wheat (Farm)</strong>  ++VIT +CHM --SPD</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food3.png" alt="Cabbage"/> <strong>Cabbage (Farm)</strong>   ++INT +SPD --POW</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food4.png" alt="Worm"/> <strong>Worm (Ground)</strong>  ++POW +INT --CHM</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food5.png" alt="Minnow"/> <strong>Minnow (Pond)</strong>  ++SPD +POW --VIT</li>
+          </ul>
+
+          <h3 class="spaced">Tier 2 Food (Uncommon)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food6.png" alt="Chia Seed (black/gray seeds)"/> <strong>Chia Seed</strong>  ++VIT +POW +SPD -INT -CHM</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food7.png" alt="Berry (cherries)"/> <strong>Berry (Farm)</strong>  ++POW ++CHM +WATER -INT -SPD</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food8.png" alt="Corn"/> <strong>Corn (Farm)</strong>  +++CHM -VIT</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food9.png" alt="Snail"/> <strong>Snail (Critter)</strong>   +WATER +++INT -SPD</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food10.png" alt="Guppy"/> <strong>Guppy (Pond)</strong>   +++VIT -POW</li>
+          </ul>
+
+          <h3 class="spaced">Tier 3 Food (Rare)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food11.png" alt="Sesame/Pumpkin Seeds (green)"/> <strong>Sesame Seed</strong>  +All Stats</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food12.png" alt="Carrot"/> <strong>Carrot (Farm)</strong>  +++INT ++VIT</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food13.png" alt="Pepper/Chili"/> <strong>Pepper (Farm)</strong>  +FIRE +++VIT ++SPD</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food14.png" alt="Dragonfly"/> <strong>Dragonfly (Critter)</strong>  +++SPD ++CHM</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food15.png" alt="Carp (bigger fish)"/> <strong>Carp (Pond)</strong>  +++CHM ++POW</li>
+          </ul>
+
+          <h3 class="spaced">Tier 4 Food (Special)</h3>
+          <ul class="bullets">
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food16.png" alt="Phoenix Feather (placeholder)"/> <strong>Phoenix Feather</strong> - Used For Evolution</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food17.png" alt="Star Fruit (star icon)"/> <strong>Star Fruit</strong> - 50% Chance To Breed For A Baby Duck</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food18.png" alt="Hearty Shroom"/> <strong>Hearty Shroom</strong> - Lowers Hunger &amp; Fatigue &amp; Mood</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food19.png" alt="Stale Bread"/> <strong>Stale Bread</strong> - Used To Reduce Elemental Build Up</li>
+            <li><img class="food-icon" src="./Glossary%20Symbols/Food20.png" alt="Leaping Koi (fish)"/> <strong>Leaping Koi</strong>  - Turns a Duck Into a Prized Duck</li>
+          </ul>
+          <p class="note"><strong>(Used for Master Tier Contests)</strong></p>
+        </div>
+      </article>
+
+      <!-- Attribute Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Attribute Stats</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <p>Attribute Stats are used in contests when competing against other ducks, the higher your duck’s stats, the better equipped they will be to compete in contests in varied ways.|</p>
+          <ul class="bullets">
+            <li><strong>VIT</strong> - Vitality</li><li><strong>POW</strong> - Power</li><li><strong>SPD</strong> - Speed</li><li><strong>INT</strong> - Intelligence</li><li><strong>CHM</strong> - Charm</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Elemental Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Elemental Stats</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <p>Elemental stats come from evolving your ducks through their growth, these are gained through the food your ducks eat.</p>
+          <ul class="bullets">
+            <li><strong>Neutral Element</strong> - No Benefits</li>
+            <li><strong>Earth Element</strong> - Mood decreases slower</li>
+            <li><strong>Fire Element</strong> - Fatigue rises quicker, hunger drops quicker</li>
+            <li><strong>Water Element</strong> - Fatigue rises slower, hunger drops slower</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Leveling & Evolution -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Leveling &amp; Evolution</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <p>Leveling Up occurs from eating food (different food types will vary xp gain)</p>
+          <ul class="bullets">
+            <li>Duck Max Level: 9</li>
+            <li>Duck Evolution can occur when a Duck reaches max level. Evolution</li>
+            <li>After evolving a Duck will revert back to level 1 followed by a Star based on their current Evolution line.</li>
+            <li>Evolution Line: Base, 1 Star, 2 Star, 3 Star, Golden Stars for Prized Ducks</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Mini-Games -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Mini-Games</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <h3>1. Tree Cutting</h3>
+          <h4><em>Log 'n' Chop</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: Ducks compete in a wood-chopping challenge, rushing to cut through logs as quickly as possible.</li>
+            <li><strong>Gameplay</strong>: Players mash button presses of which ever pops on screen to help their duck swing an axe with precision and rhythm. Faster and stronger ducks cut through logs more efficiently.</li>
+            <li><strong>Vitality</strong> - Duration before a Break</li><li><strong>Power</strong> - Power Tree Damage</li><li><strong>Speed</strong> - Pecking Speed</li><li><strong>Intelligence</strong> - Magic Tree Damage</li><li><strong>Charm</strong> - Special Log Chance</li>
+          </ul>
+
+          <h3 class="spaced">2. Hurdle Racing</h3>
+          <h4><em>Feather Dash</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: A fast-paced obstacle course where ducks race across a track filled with hurdles.</li>
+            <li><strong>Gameplay</strong>: Ducks must time their jumps to avoid tripping. Mix of Stats to create opportunity for all ducks through swimming, flying, and running.</li>
+            <li><strong>Vitality</strong> - How much Stamina each Duck has for the race (must be used to jump hurdles while running)</li>
+            <li><strong>Power</strong> - Attack the Moutain Egg at end of every race, crack to win the race</li>
+            <li><strong>Speed</strong> - How Fast a Duck Runs</li>
+            <li><strong>Intelligence</strong> - How Fast a Duck Flies</li>
+            <li><strong>Charm</strong> - How Fast a Duck Swims</li>
+          </ul>
+
+          <h3 class="spaced">3. Sparring</h3>
+          <h4><em>Quack Fu</em></h4>
+          <ul class="bullets">
+            <li><strong>Overview</strong>: Ducks face off in playful sparring matches — not violent, just bouncy, slapstick combat.</li>
+            <li><strong>Gameplay</strong>: Ducks push, bump, and body slam each other until one waddles out of bounds. Tap while duck is knocked down.</li>
+            <li><strong>Vitality</strong> - Total Health</li><li><strong>Power</strong> - Total Damage</li><li><strong>Speed</strong> - Pecking Speed</li><li><strong>Intelligence</strong> - Critical Chance</li><li><strong>Charm</strong> - Evasion Chance</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Survival Stats -->
+      <article class="panel">
+        <button class="panel-header" aria-expanded="false">
+          <span class="panel-title">Survival Stats</span><span class="chev" aria-hidden="true">⌄</span>
+        </button>
+        <div class="panel-content">
+          <p>Survival stats will keep a duck from fleeing the ranch.</p>
+          <ul class="bullets">
+            <li>Mood is the most important stat, when a duck’s mood is fully depleted they will flee the ranch (indefinitely).</li>
+            <li><strong>Hunger</strong> - Drops mainly through time and is gained back through eating food, cannot feed duck over 80% full. When Hunger is low Mood Decreases.</li>
+          </ul>
+          <div class="icons" aria-hidden="true">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f5a623" stroke-width="2">
+                <path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9Z"/><path d="M8 10h.01M16 10h.01M8 16c1.5-1 3-1 4 0s2.5 1 4 0"/>
+              </svg> Mood
+            </span>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#3ea76a" stroke-width="2">
+                <path d="M4 21h16M6 21V8h12v13M9 8V5a3 3 0 0 1 6 0v3"/>
+              </svg> Hunger
+            </span>
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#8a6fd1" stroke-width="2">
+                <path d="M6 20h12M8 16l4-9 4 9M4 12h16"/>
+              </svg> Fatigue
+            </span>
+          </div>
+          <ul class="bullets tight">
+            <li><strong>Fatigue</strong> - Drops after competing in mini-games is gained back slowly over time. When Fatigue is low Mood Decreases.</li>
+          </ul>
+        </div>
+      </article>
+
+    </section>
+  </div>
+
+<script>
+  (function(){
+    var panels=document.querySelectorAll('.panel');
+    panels.forEach(function(panel){
+      var header=panel.querySelector('.panel-header');
+      var content=panel.querySelector('.panel-content');
+      if(panel.classList.contains('open')){content.style.maxHeight=content.scrollHeight+'px'}
+      header.addEventListener('click',function(){
+        var isOpen=panel.classList.contains('open');
+        document.querySelectorAll('.panel.open').forEach(function(p){
+          if(p!==panel){p.classList.remove('open');p.querySelector('.panel-header').setAttribute('aria-expanded','false');var c=p.querySelector('.panel-content');c.style.maxHeight=null;}
+        });
+        panel.classList.toggle('open');
+        header.setAttribute('aria-expanded',String(!isOpen));
+        if(!isOpen){content.style.maxHeight=content.scrollHeight+'px'} else {content.style.maxHeight=null}
+      });
+    });
+    var t;function recalc(){document.querySelectorAll('.panel.open .panel-content').forEach(function(c){c.style.maxHeight=c.scrollHeight+'px'})}
+    window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(recalc,120)});
+
+    // Color-code stat modifiers within Food panel
+    var food=document.getElementById('food-panel');
+    if(food){
+      var items=food.querySelectorAll('ul.bullets li');
+      var modRegex=/(\+{1,3}[A-Z]+|\-{1,3}[A-Z]+|\+WATER|\+FIRE)/g; // match +, ++, +++ or -- tokens
+      items.forEach(function(li){
+        li.innerHTML=li.innerHTML.replace(modRegex,function(m){
+          var isMinus=m.startsWith('-');
+          return '<span class="mod '+(isMinus?'minus':'plus')+'">'+m+'</span>';
+        });
+      });
+    }
+  })();
+</script>
+  <!-- Review CTA -->
+  <section class="cta" aria-label="Leave a review">
+    <div class="cta-inner">
+      <h3>Enjoying Feeding My Ducks?</h3>
+      <a class="btn" href="https://boundlessgames.net/Games" target="_blank" rel="noopener">Leave a Review</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- Sleek Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="./BoundlessGamesLogo.png" alt="Boundless Games"/>
+        <strong style="color:#fff">Boundless Games</strong>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="https://boundlessgames.net/Games">Games</a>
+        <a href="https://boundlessgames.net/about">About</a>
+        <a href="https://boundlessgames.net/home-861514">Merch</a>
+        <a href="https://boundlessgames.net/home">Home</a>
+      </nav>
+    </div>
+    <div class="copyright">© 2025 Boundless Games. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
+
